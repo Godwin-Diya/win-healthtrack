@@ -292,3 +292,21 @@ export default function BloodPressurePage() {
 
 
 
+<p>hese are strong points for Mercor AI Software Engineering opportunities because they demonstrate frontend development, backend integration, database management, authentication, data security, and practical product development.
+Next thing to send me
+
+
+
+The important part is that we are not rebuilding your dashboard from scratch. Wel preserve your existing design and features while changing how the data is retrieved, updated and deleted.
+The new dashboard will:
+Identify the logged-in user through Supabase Auth.
+Retrieve only records belonging to that user.
+Display glucose, blood pressure and BMI readings.
+Save edits directly to Supabase.
+Delete records from Supabase.
+Sign users out through Supabase Auth.
+Keep your existing dashboard layout and styling.
+One important improvement: the dashboard will distinguish between glucose, blood pressure and BMI records, so a blood pressure record wont accidentally appear as a glucose reading.
+    
+After you run the three Git commands, send me the terminal output.
+Then well continue testing Blood Pressure and BMI, verify the records in Supabase, and finish displaying both timestamps on your dashboard. That dashboard improvement will make the project even stronger for your </p>
