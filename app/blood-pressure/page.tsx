@@ -289,3 +289,20 @@ export default function BloodPressurePage() {
 
 
 
+
+
+<p>
+Field Test value
+Systolic 120
+Diastolic 80
+Test date Today  date
+Test time Current time
+Click Save Blood Pressure Reading.
+These are sample values for testing the form, not a personal health assessment.
+What I want you to check
+Does the form display a successful save message?
+Does the page remain stable without an error?
+Does Supabase receive the new record?
+Your next step: Test Blood Pressure and send me the exact message displayed after clicking Save.
+    We will only move to BMI after confirming this works
+</p>
