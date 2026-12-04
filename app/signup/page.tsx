@@ -67,6 +67,7 @@ export default function SignUpPage() {
                     email: email.trim().toLowerCase(),
                     password,
                     options: {
+                        emailRedirectTo: `${window.location.origin}/auth/callback`,
                         data: {
                             full_name: fullName.trim(),
                         },
@@ -84,7 +85,7 @@ export default function SignUpPage() {
                 );
             } else {
                 setSuccess(
-                    "Your account has been created! Please check your email and confirm your account before logging in."
+                    "Your account has been created! Please check your email and click the confirmation link to activate your account before logging in."
                 );
             }
 
@@ -105,6 +106,7 @@ export default function SignUpPage() {
         <main className="min-h-screen bg-[#F8FAFC] px-4 py-10 sm:px-6 lg:px-8">
             <div className="mx-auto w-full max-w-md">
                 <div className="rounded-3xl border border-blue-100 bg-white p-6 shadow-lg sm:p-8">
+
                     <div className="text-center">
                         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EAF2FF] text-3xl">
                             🩺
@@ -128,9 +130,7 @@ export default function SignUpPage() {
                         <input
                             type="text"
                             value={fullName}
-                            onChange={(e) =>
-                                setFullname(e.target.value)
-                            }
+                            onChange={(e) => setFullname(e.target.value)}
                             placeholder="Enter your full name"
                             autoComplete="name"
                             className="w-full rounded-xl border border-slate-200 bg-white p-3.5 text-[#0B2559] outline-none transition placeholder:text-slate-400 focus:border-[#123B8C] focus:ring-4 focus:ring-[#EAF2FF]"
@@ -145,9 +145,7 @@ export default function SignUpPage() {
                         <input
                             type="email"
                             value={email}
-                            onChange={(e) =>
-                                setEmail(e.target.value)
-                            }
+                            onChange={(e) => setEmail(e.target.value)}
                             placeholder="Enter your email address"
                             autoComplete="email"
                             className="w-full rounded-xl border border-slate-200 bg-white p-3.5 text-[#0B2559] outline-none transition placeholder:text-slate-400 focus:border-[#123B8C] focus:ring-4 focus:ring-[#EAF2FF]"
@@ -160,15 +158,9 @@ export default function SignUpPage() {
                         </label>
 
                         <input
-                            type={
-                                showPassword
-                                    ? "text"
-                                    : "password"
-                            }
+                            type={showPassword ? "text" : "password"}
                             value={password}
-                            onChange={(e) =>
-                                setPassword(e.target.value)
-                            }
+                            onChange={(e) => setPassword(e.target.value)}
                             placeholder="Create a password"
                             autoComplete="new-password"
                             className="w-full rounded-xl border border-slate-200 bg-white p-3.5 text-[#0B2559] outline-none transition placeholder:text-slate-400 focus:border-[#123B8C] focus:ring-4 focus:ring-[#EAF2FF]"
@@ -181,17 +173,9 @@ export default function SignUpPage() {
                         </label>
 
                         <input
-                            type={
-                                showPassword
-                                    ? "text"
-                                    : "password"
-                            }
+                            type={showPassword ? "text" : "password"}
                             value={confirmPassword}
-                            onChange={(e) =>
-                                setConfirmPassword(
-                                    e.target.value
-                                )
-                            }
+                            onChange={(e) => setConfirmPassword(e.target.value)}
                             placeholder="Confirm your password"
                             autoComplete="new-password"
                             className="w-full rounded-xl border border-slate-200 bg-white p-3.5 text-[#0B2559] outline-none transition placeholder:text-slate-400 focus:border-[#123B8C] focus:ring-4 focus:ring-[#EAF2FF]"
@@ -200,9 +184,7 @@ export default function SignUpPage() {
 
                     <button
                         type="button"
-                        onClick={() =>
-                            setShowPassword(!showPassword)
-                        }
+                        onClick={() => setShowPassword(!showPassword)}
                         className="mt-3 rounded-lg px-2 py-1 text-sm font-semibold text-[#123B8C] transition hover:bg-[#EAF2FF]"
                     >
                         {showPassword
@@ -234,9 +216,7 @@ export default function SignUpPage() {
                         disabled={loading}
                         className="mt-6 w-full rounded-xl bg-[#123B8C] px-5 py-3.5 font-bold text-white shadow-md transition hover:bg-[#0B2559] hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60"
                     >
-                        {loading
-                            ? "Creating Account..."
-                            : "Create Account"}
+                        {loading ? "Creating Account..." : "Create Account"}
                     </button>
 
                     <p className="mt-6 text-center text-xs leading-5 text-[#64748B]">

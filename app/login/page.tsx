@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
 
@@ -38,7 +39,9 @@ export default function LoginPage() {
             if (loginError) {
                 setError(
                     loginError.message === "Invalid login credentials"
-                        ? "Incorrect email address or password."
+                        ? "Incorrect email address or password. If you haven't verified your email, please check your inbox."
+                        : loginError.message === "Email not confirmed"
+                        ? "Please verify your email address using the confirmation link we sent you before logging in."
                         : loginError.message
                 );
                 return;
@@ -88,9 +91,7 @@ export default function LoginPage() {
                             <input
                                 type="email"
                                 value={email}
-                                onChange={(e) =>
-                                    setEmail(e.target.value)
-                                }
+                                onChange={(e) => setEmail(e.target.value)}
                                 className="w-full rounded-xl border border-slate-200 bg-white p-3.5 text-[#0B2559] outline-none transition placeholder:text-slate-400 focus:border-[#123B8C] focus:ring-4 focus:ring-[#EAF2FF]"
                                 placeholder="Enter your email"
                                 autoComplete="email"
@@ -106,9 +107,7 @@ export default function LoginPage() {
                             <div className="relative">
                                 <input
                                     type={
-                                        showPassword
-                                            ? "text"
-                                            : "password"
+                                        showPassword ? "text" : "password"
                                     }
                                     value={password}
                                     onChange={(e) =>
@@ -129,6 +128,15 @@ export default function LoginPage() {
                                 >
                                     {showPassword ? "Hide" : "Show"}
                                 </button>
+                            </div>
+
+                            <div className="mt-2 text-right">
+                                <Link
+                                    href="/forgot-password"
+                                    className="text-sm font-semibold text-[#123B8C] hover:underline"
+                                >
+                                    Forgot Password?
+                                </Link>
                             </div>
                         </div>
 
@@ -162,12 +170,9 @@ export default function LoginPage() {
 
                     <p className="text-center text-sm text-[#64748B]">
                         Don&apos;t have an account?{" "}
-
                         <button
                             type="button"
-                            onClick={() =>
-                                router.push("/signup")
-                            }
+                            onClick={() => router.push("/signup")}
                             className="font-bold text-[#123B8C] hover:underline"
                         >
                             Create Account
@@ -178,5 +183,3 @@ export default function LoginPage() {
         </main>
     );
 }
-
-
