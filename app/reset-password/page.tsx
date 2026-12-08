@@ -252,3 +252,60 @@ export default function ResetPasswordPage() {
         </main>
     );
 }
+
+
+
+<h1>
+
+    {error && (
+                            <p
+                                role="alert"
+                                className="mt-4 rounded-xl border border-red-100 bg-red-50 p-3 text-sm font-medium leading-5 text-red-600"
+                            >
+                                {error}
+                            </p>
+                        )}
+
+                        <button
+                            type="submit"
+                            disabled={saving}
+                            className="mt-6 w-full rounded-xl bg-[#123B8C] px-5 py-3.5 font-bold text-white shadow-md transition hover:bg-[#0B2559] hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60"
+                        >
+                            {saving
+                                ? "Updating Password..."
+                                : "Update Password"}
+                        </button>
+                    </form>
+                ) : (
+                    <div className="mt-8">
+                        {error && (
+                            <p
+                                role="alert"
+                                className="rounded-xl border border-red-100 bg-red-50 p-3 text-sm leading-5 text-red-600"
+                            >
+                                {error}
+                            </p>
+                        )}
+                    </div>
+                )}
+
+                {message && (
+                    <p
+                        role="status"
+                        className="mt-5 rounded-xl border border-green-100 bg-green-50 p-3 text-sm leading-5 text-green-700"
+                    >
+                        {message}
+                    </p>
+                )}
+
+{
+    !loading && (!validLink || message) && (
+        <p className="mt-7 text-center text-sm text-[#64748B]">
+            <Link
+                href="/login"
+                className="font-bold text-[#123B8C] hover:underline"
+            >
+                Go to Login
+            </Link>
+        </p>
+    ); </h1> 
