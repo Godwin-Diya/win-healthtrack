@@ -183,3 +183,82 @@ export default function LoginPage() {
         </main>
     );
 }
+
+
+
+
+ <div className="relative">
+                                <input
+                                    type={
+                                        showPassword ? "text" : "password"
+                                    }
+                                    value={password}
+                                    onChange={(e) =>
+                                        setPassword(e.target.value)
+                                    }
+                                    className="w-full rounded-xl border border-slate-200 bg-white p-3.5 pr-20 text-[#0B2559] outline-none transition placeholder:text-slate-400 focus:border-[#123B8C] focus:ring-4 focus:ring-[#EAF2FF]"
+                                    placeholder="Enter your password"
+                                    autoComplete="current-password"
+                                    required
+                                />
+
+                                <button
+                                    type="button"
+                                    onClick={() =>
+                                        setShowPassword(!showPassword)
+                                    }
+                                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg px-2 py-1 text-sm font-semibold text-[#123B8C] transition hover:bg-[#EAF2FF]"
+                                >
+                                    {showPassword ? "Hide" : "Show"}
+                                </button>
+                            </div>
+
+                            <div className="mt-2 text-right">
+                                <Link
+                                    href="/auth/forgot-password"
+                                    className="text-sm font-semibold text-[#123B8C] hover:underline"
+                                >
+                                    Forgot Password?
+                                </Link>
+                            </div>
+                        </div>
+
+                        {error && (
+                            <p
+                                role="alert"
+                                className="mt-4 rounded-xl border border-red-100 bg-red-50 p-3 text-sm font-medium leading-5 text-red-600"
+                            >
+                                {error}
+                            </p>
+                        )}
+
+                        <button
+                            type="submit"
+                            disabled={loading}
+                            className="mt-6 w-full rounded-xl bg-[#123B8C] px-5 py-3.5 font-bold text-white shadow-md transition hover:bg-[#0B2559] hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60"
+                        >
+                            {loading ? "Logging In..." : "Log In"}
+                        </button>
+                    </form>
+
+                    <div className="my-7 flex items-center gap-3">
+                        <div className="h-px flex-1 bg-slate-200" />
+
+                        <span className="text-xs text-slate-400">
+                            OR
+                        </span>
+
+                        <div className="h-px flex-1 bg-slate-200" />
+                    </div>
+
+                    <p className="text-center text-sm text-[#64748B]">
+                        Don&apos;t have an account?{" "}
+                        <button
+                            type="button"
+                            onClick={() => router.push("/signup")}
+                            className="font-bold text-[#123B8C] hover:underline"
+                        >
+                            Create Account
+                        </button>
+                    </p>
+                </div>
